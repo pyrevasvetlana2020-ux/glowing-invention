@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветочный Сад - Уют и Красота</title>
+    <!-- Подключаем красивые шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Основные настройки */
+        :root {
+            --primary-color: #6a994e; /* Зеленый садовый */
+            --accent-color: #bc4749;  /* Розовый/Красный */
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* БЛОК 2: Красивый баннер (Герой) */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            height: 80vh; /* 80% от высоты экрана */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-banner img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Картинка заполняет блок, обрезая лишнее */
+            z-index: -1;
+            filter: brightness(0.7); /* Немного затемняем для читаемости текста */
+        }
+
+        .hero-content {
+            z-index: 1;
+            padding: 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #a03032;
+            transform: translateY(-3px);
+        }
+
+        /* БЛОК 1: Новости с Розой */
+        .news-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Две колонки */
+            gap: 50px;
+            align-items: center;
+        }
+
+        .news-img-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .news-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .news-img-container:hover img {
+            transform: scale(1.03);
+        }
+
+        .news-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .news-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* БЛОК 3: Рекламная вставка */
+        .promo-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .promo-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: row-reverse; /* Картинка справа, текст слева (или наоборот) */
+        }
+
+        .promo-image {
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .promo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .promo-content {
+            flex: 1;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .promo-tag {
+            background-color: #ffeaa7;
+            color: #d35400;
+            padding: 5px 15px;
+            border-radius: 20px;
+            width: fit-content;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .promo-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Футер */
+        footer {
+            background-color: #2c3e50;
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .news-grid, .promo-card {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+
+            .promo-image {
+                min-height: 300px;
+                order: -1; /* Картинка сверху на мобильных */
+            }
+
+            .promo-content {
+                padding: 30px;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">🌸 Цветочный Сад</a>
+                <div class="nav-links">
+                    <a href="#news">Новости</a>
+                    <a href="#promo">Акции</a>
+                    <a href="#">Контакты</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- БЛОК 2: Баннер (мультик 1.jfif) -->
+    <section class="hero-banner">
+        <!-- ВАЖНО: Убедитесь, что файл находится рядом с html -->
+        <img src="мультик 1.jfif" alt="Красивый цветочный баннер">
+        
+        <div class="hero-content">
+            <h1>Добро пожаловать в сказку</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Самые яркие цветы для вашего настроения</p>
+            <a href="#news" class="btn">Узнать больше</a>
+        </div>
+    </section>
+
+    <!-- БЛОК 1: Новости (Роза.jpg) -->
+    <section id="news" class="news-section">
+        <div class="container">
+            <div class="news-grid">
+                <div class="news-img-container">
+                    <!-- Картинка Роза -->
+                    <img src="Роза.jpg" alt="Королева цветов - Роза">
+                </div>
+                <div class="news-text">
+                    <span class="news-date">Опубликовано: Сегодня</span>
+                    <h2>Новое поступление: Королевские Розы</h2>
+                    <p>
+                        Мы рады сообщить, что сегодня в наш сад завезли уникальную коллекцию роз. 
+                        Эти цветы обладают невероятным ароматом и стойкостью. Идеальный подарок 
+                        для тех, кого вы любите.
+                    </p>
+                    <br>
+                    <p>
+                        Наши флористы уже составляют из них праздничные букеты. Успейте заказать 
+                        свежие цветы по специальной утренней цене!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 3: Рекламная вставка (мультик 3.jfif) -->
+    <section id="promo" class="promo-section">
+        <div class="container">
+            <div class="promo-card">
+                <div class="promo-image">
+                    <!-- Картинка мультик 3 -->
+                    <img src="мультик 3.jfif" alt="Рекламная акция">
+                </div>
+                <div class="promo-content">
+                    <div class="promo-tag">Специальное предложение</div>
+                    <h3>Подписка на "Цветочное настроение"</h3>
+                    <p>
+                        Получайте свежий букет каждую неделю! Оформите подписку на наши 
+                        авторские композиции и наслаждайтесь красотой круглый год.
+                    </p>
+                    <br>
+                    <p style="color: #666; font-style: italic;">
+                        * Скидка 20% на первый месяц подписки при заказе через сайт.
+                    </p>
+                    <br>
+                    <a href="#" class="btn" style="align-self: flex-start;">Заказать букет</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Цветочный Сад. Все права защищены.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;">Сделано с любовью к природе</p>
+        </div>
+    </footer>
+
+</body>
+</html>
